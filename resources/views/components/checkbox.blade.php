@@ -1,0 +1,1 @@
+<input type="checkbox" {!! $attributes->merge(['class' => 'rounded border-gray-700 bg-[#1e293b] text-blue-600 shadow-sm focus:ring-blue-500 focus:ring-offset-gray-900']) !!}>
