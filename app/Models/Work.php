@@ -30,7 +30,6 @@ class Work extends Model
         'total'      => 'decimal:2',
     ];
 
-
     // Relaciones
     public function client()
     {

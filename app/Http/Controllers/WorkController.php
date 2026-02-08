@@ -38,7 +38,7 @@ class WorkController extends Controller
             'description'  => ['nullable', 'string'],
             'start_date'   => ['required', 'date'],
             'end_date'     => ['nullable', 'date', 'after_or_equal:start_date'],
-            'status'       => ['required', 'in:pending,in progress,done,cancelled'],
+            'status'       => ['required', 'in:pending,in_progress,done,cancelled'],
             'hours'        => ['nullable', 'numeric', 'min:0'],
             'total'        => ['nullable', 'numeric', 'min:0'],
             'notes'        => ['nullable', 'string'],
@@ -83,7 +83,7 @@ class WorkController extends Controller
             'description'  => ['nullable', 'string'],
             'start_date'   => ['required', 'date'],
             'end_date'     => ['nullable', 'date', 'after_or_equal:start_date'],
-            'status'       => ['required', 'in:pending,in progress,done,cancelled'],
+            'status'       => ['required', 'in:pending,in_progress,done,cancelled'],
             'hours'        => ['nullable', 'numeric', 'min:0'],
             'total'        => ['nullable', 'numeric', 'min:0'],
             'notes'        => ['nullable', 'string'],
@@ -91,7 +91,7 @@ class WorkController extends Controller
 
         // Recalcular total si cambian las horas y no fijan un total manual
         if($request->filled('hours') && !$request->filled('total')) {
-             $data['total'] = $request->hours * 25; // 25€/h (puedes cambiarlo)
+             $data['total'] = $request->hours * 25; // 25€/h (se puede cambiar)
         }
 
         $work->update($data);

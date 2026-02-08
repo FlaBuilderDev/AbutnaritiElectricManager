@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Abutnariti Electric Manager | Soluciones Energéticas</title>
+    <title>Abutnariti Electric Manager | Software de Gestión</title>
     
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -16,6 +16,7 @@
                         midnight: '#0f172a',
                         card: '#1e293b',
                         accent: '#2563eb', // Blue-600
+                        secondary: '#64748b' // Slate-500
                     },
                     fontFamily: {
                         sans: ['Figtree', 'sans-serif'],
@@ -25,45 +26,33 @@
         }
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <style>
-        .glow-text {
-            text-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
-        }
-        .glass-nav {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-    </style>
 </head>
-<body class="antialiased bg-midnight text-slate-300 selection:bg-accent selection:text-white overflow-x-hidden">
+<body class="antialiased bg-midnight text-slate-300 selection:bg-accent selection:text-white">
 
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+    <nav class="fixed w-full z-50 bg-midnight/90 backdrop-blur border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <x-application-logo class="block h-9 w-auto" />
-                <span class="text-lg sm:text-xl font-bold tracking-wide text-white">Abutnariti<span class="text-accent">Electric Manager</span></span>
-            </div>
-
-            <div class="hidden md:flex gap-8 text-sm font-medium">
-                <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
-                <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
-                <a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a>
-                <a href="#nosotros" class="hover:text-white transition-colors">Empresa</a>
+                <div class="bg-accent p-2 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <svg class="w-5 h-5 text-white fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                
+                <span class="text-lg sm:text-xl font-bold tracking-wide text-white">
+                    Abutnariti<span class="text-accent">Electric Manager</span>
+                </span>
             </div>
 
             <div class="flex items-center gap-4">
                 @if (Route::has('login'))
                     @auth
-                        <a href="{{ url('/dashboard') }}" class="group px-5 py-2 text-sm font-bold text-white bg-card border border-slate-700 rounded-full hover:border-accent hover:bg-accent/10 transition-all flex items-center gap-2">
-                            <span>Panel</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        <a href="{{ url('/dashboard') }}" class="font-bold text-white bg-accent px-5 py-2 rounded-lg hover:bg-blue-600 transition flex items-center gap-2">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                            Ir al Panel
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="text-sm font-medium hover:text-white transition">Acceso</a>
-                        <a href="#contacto" class="hidden sm:block px-5 py-2.5 text-sm font-bold text-white bg-accent rounded-full hover:bg-blue-500 shadow-lg shadow-blue-600/20 transition-transform hover:scale-105">
-                            Pedir Presupuesto
+                        <a href="{{ route('login') }}" class="text-sm font-semibold text-white hover:text-accent transition">
+                            Iniciar Sesión
                         </a>
                     @endauth
                 @endif
@@ -71,165 +60,149 @@
         </div>
     </nav>
 
-    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-accent/20 rounded-full blur-[120px] -z-10"></div>
-        
-        <div class="max-w-5xl mx-auto px-6 text-center z-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-wider mb-8">
-                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                Disponible 24/7 para urgencias
-            </div>
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
             
-            <h1 class="text-5xl sm:text-7xl font-bold text-white leading-tight mb-6">
-                Ingeniería Eléctrica <br />
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 glow-text">Del Futuro</span>
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-500/30 text-blue-400 text-sm font-semibold">
+                Proyecto Final de Ciclo - Desarrollo Web
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Gestión Integral para <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Empresas de Instalaciones</span>
             </h1>
             
-            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Expertos en instalaciones de alta tensión, energía solar fotovoltaica y domótica avanzada. Transformamos espacios con energía eficiente y segura.
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                <strong>Abutnariti Electric Manager</strong> es una aplicación web tipo CRM/ERP diseñada para digitalizar la gestión diaria de una PYME. Soluciona la pérdida de papeles, agiliza los presupuestos y ofrece control total sobre las obras.
             </p>
             
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#contacto" class="w-full sm:w-auto px-8 py-4 bg-accent text-white font-bold rounded-xl shadow-xl shadow-blue-600/20 hover:bg-blue-500 transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="phone-call" class="w-5 h-5"></i>
-                    Llamar Ahora
-                </a>
-                <a href="#servicios" class="w-full sm:w-auto px-8 py-4 bg-card border border-slate-700 text-white font-bold rounded-xl hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
-                    Ver Servicios
-                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
-                </a>
-            </div>
-
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-slate-800 pt-8">
-                <div>
-                    <p class="text-3xl font-bold text-white">15+</p>
-                    <p class="text-sm text-slate-500">Años Experiencia</p>
-                </div>
-                <div>
-                    <p class="text-3xl font-bold text-white">500+</p>
-                    <p class="text-sm text-slate-500">Proyectos</p>
-                </div>
-                <div>
-                    <p class="text-3xl font-bold text-white">100%</p>
-                    <p class="text-sm text-slate-500">Garantía</p>
-                </div>
-                <div>
-                    <p class="text-3xl font-bold text-white">24h</p>
-                    <p class="text-sm text-slate-500">Asistencia</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="servicios" class="py-24 bg-card/30 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-blue-500 font-bold tracking-wide uppercase text-sm mb-2">Nuestros Servicios</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-white">Soluciones Integrales</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <div class="md:col-span-2 bg-card border border-slate-700 rounded-2xl p-8 hover:border-accent/50 transition-colors group relative overflow-hidden">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i data-lucide="sun" class="w-32 h-32 text-accent"></i>
-                    </div>
-                    <div class="bg-orange-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-orange-500">
-                        <i data-lucide="zap" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold text-white mb-2">Energía Solar Fotovoltaica</h4>
-                    <p class="text-slate-400 max-w-md">Instalación completa de placas solares para autoconsumo industrial y residencial. Reduce tu factura hasta un 70%.</p>
-                </div>
-
-                <div class="bg-card border border-slate-700 rounded-2xl p-8 hover:border-accent/50 transition-colors">
-                    <div class="bg-blue-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-blue-500">
-                        <i data-lucide="lightbulb" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-2">Iluminación LED</h4>
-                    <p class="text-slate-400 text-sm">Estudios lumínicos y modernización de sistemas para máximo ahorro.</p>
-                </div>
-
-                <div class="bg-card border border-slate-700 rounded-2xl p-8 hover:border-accent/50 transition-colors">
-                    <div class="bg-green-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-green-500">
-                        <i data-lucide="battery-charging" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-2">Cargadores V.E.</h4>
-                    <p class="text-slate-400 text-sm">Puntos de recarga para vehículos eléctricos en garajes comunitarios y privados.</p>
-                </div>
-
-                <div class="md:col-span-2 bg-card border border-slate-700 rounded-2xl p-8 hover:border-accent/50 transition-colors group">
-                    <div class="bg-purple-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-purple-500">
-                        <i data-lucide="factory" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold text-white mb-2">Mantenimiento Industrial</h4>
-                    <p class="text-slate-400 max-w-md">Gestión preventiva y correctiva de cuadros eléctricos, automatismos y líneas de producción.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 relative overflow-hidden">
-        <div class="absolute inset-0 bg-accent/10 -skew-y-3 transform origin-bottom-right"></div>
-        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">¿Listo para empezar tu proyecto?</h2>
-            <p class="text-lg text-slate-300 mb-8">Ofrecemos presupuestos detallados sin compromiso en menos de 24 horas.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contacto" class="px-8 py-4 bg-white text-midnight font-bold rounded-xl hover:bg-slate-200 transition shadow-lg">
-                    Contactar Ahora
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="px-8 py-4 bg-accent text-white font-bold rounded-xl shadow-lg hover:bg-blue-600 transition flex items-center justify-center gap-2">
+                        Acceder a la Aplicación
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="px-8 py-4 bg-accent text-white font-bold rounded-xl shadow-lg hover:bg-blue-600 transition flex items-center justify-center gap-2">
+                        Acceder al Sistema
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                    </a>
+                @endauth
+                <a href="#funcionalidades" class="px-8 py-4 bg-card border border-slate-700 text-white font-bold rounded-xl hover:bg-slate-800 transition">
+                    Ver Funcionalidades
                 </a>
-                <a href="tel:+34645525252" class="px-8 py-4 border border-slate-600 text-white font-bold rounded-xl hover:bg-slate-800 transition flex items-center justify-center gap-2">
-                    <i data-lucide="phone" class="w-5 h-5"></i>
-                    +34 645 525 252
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contacto" class="bg-midnight border-t border-slate-800 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-            
-            <div class="col-span-1 md:col-span-2">
-                <div class="flex items-center gap-2 mb-4">
-                    <x-application-logo class="block h-8 w-auto" />
-                    <span class="text-xl font-bold text-white">Abutnariti<span class="text-accent">Electric Manager</span></span>
-                </div>
-                <p class="text-slate-400 max-w-sm">
-                    Llevamos la energía donde la necesitas. Profesionales cualificados comprometidos con la calidad y la seguridad en cada instalación.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold mb-4">Contacto</h4>
-                <ul class="space-y-3 text-slate-400">
-                    <li class="flex items-center gap-2">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
-                        Calle Principal, 123
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <i data-lucide="phone" class="w-4 h-4 text-accent"></i>
-                        +34 645 525 252
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <i data-lucide="mail" class="w-4 h-4 text-accent"></i>
-                        <span class="text-sm">info@abutnaritielectricmanager.com</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold mb-4">Legal</h4>
-                <ul class="space-y-3 text-slate-400 text-sm">
-                    <li><a href="#" class="hover:text-accent">Aviso Legal</a></li>
-                    <li><a href="#" class="hover:text-accent">Privacidad</a></li>
-                    <li><a href="#" class="hover:text-accent">Cookies</a></li>
-                </ul>
             </div>
         </div>
         
-        <div class="text-center text-slate-600 text-sm pt-8 border-t border-slate-800">
-            &copy; {{ date('Y') }} Abutnariti Electric Manager. Todos los derechos reservados.
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-accent/5 rounded-full blur-[120px] -z-10"></div>
+    </section>
+
+    <section id="funcionalidades" class="py-24 bg-card/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-accent font-bold uppercase tracking-wider mb-2 text-sm">Módulos del Sistema</h2>
+                <h3 class="text-3xl font-bold text-white">¿Qué permite hacer la aplicación?</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-400 mb-6">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Gestión de Clientes</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Base de datos unificada para dar de alta, editar y consultar la información de contacto de todos los clientes de la empresa.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center text-orange-400 mb-6">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Generador de Presupuestos</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Creación de presupuestos seleccionando cliente y productos. Cálculo automático de totales y <strong>generación de PDF</strong> listo para enviar.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center text-green-400 mb-6">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Control de Trabajos (OT)</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Seguimiento de instalaciones. Control de estados (Pendiente, En Curso, Finalizado), registro de horas invertidas y facturación prevista.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400 mb-6">
+                        <i data-lucide="package" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Catálogo de Productos</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Módulo para gestionar el inventario de materiales eléctricos y mano de obra, manteniendo los precios siempre actualizados.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-6">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Panel de Control</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Vista resumen con gráficas visuales y contadores (KPIs) para ver el estado del negocio y el volumen de datos de un vistazo.
+                    </p>
+                </div>
+
+                 <div class="bg-card p-8 rounded-2xl border border-slate-700 hover:border-accent/50 transition group">
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400 mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Seguridad y Usuarios</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Gestión de usuarios con acceso seguro para proteger la información sensible de la empresa y sus clientes.
+                    </p>
+                </div>
+
+            </div>
         </div>
+    </section>
+
+    <section class="py-20 border-t border-slate-800 bg-midnight">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold text-white mb-10">Tecnologías Utilizadas</h2>
+            
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70">
+                <div class="flex flex-col items-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Laravel.svg" class="h-10 w-auto" alt="Laravel">
+                    <span class="text-xs text-slate-400 font-semibold">Laravel 11</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" class="h-10 w-auto" alt="Tailwind">
+                    <span class="text-xs text-slate-400 font-semibold">Tailwind CSS</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <img src="https://www.mysql.com/common/logos/logo-mysql-170x115.png" class="h-10 w-auto bg-white rounded p-1" alt="MySQL">
+                    <span class="text-xs text-slate-400 font-semibold">MySQL</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg" class="h-10 w-auto bg-white rounded-full p-0.5" alt="GitHub">
+                    <span class="text-xs text-slate-400 font-semibold">GitHub</span>
+                </div>
+            </div>
+            
+            <p class="mt-10 text-sm text-slate-500 max-w-2xl mx-auto">
+                El proyecto implementa un diseño oscuro ("Dark Mode") personalizado para mejorar la usabilidad y ha sido desarrollado siguiendo el patrón MVC.
+            </p>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-slate-800 text-center bg-midnight">
+        <p class="text-sm text-slate-500">
+            &copy; {{ date('Y') }} Abutnariti Electric Manager. Proyecto de Desarrollo de Aplicaciones Web.
+        </p>
     </footer>
 
     <script>

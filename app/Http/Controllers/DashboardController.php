@@ -42,9 +42,10 @@ class DashboardController extends Controller
 
         // Datos para el gráfico de estados de presupuestos
         $chartData = [
-            'pending' => Quote::where('status', 'sent')->count(),
+            'sent'     => Quote::where('status', 'sent')->count(),
             'accepted' => Quote::where('status', 'accepted')->count(),
-            'total' => Quote::count(),
+            'rejected' => Quote::where('status', 'rejected')->count(),
+            'draft'    => Quote::where('status', 'draft')->count(),
         ];
 
         // Retornar la vista del dashboard con los datos recopilados

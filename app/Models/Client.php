@@ -13,7 +13,7 @@ class Client extends Model
         'phone',
         'address',
         'tax_id',
-        'notes',
+        'notes',   // CIF / NIF
     ];
 
     public function quotes(): HasMany

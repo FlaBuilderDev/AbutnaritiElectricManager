@@ -53,7 +53,7 @@
                             <label class="block text-sm font-medium text-gray-300 mb-1">Estado</label>
                             <select name="status" class="w-full bg-[#0f172a] border border-gray-600 rounded-lg text-white p-2.5 focus:border-blue-500">
                                 <option value="pending" {{ $work->status == 'pending' ? 'selected' : '' }}>⏳ Pendiente</option>
-                                <option value="in progress" {{ $work->status == 'in progress' ? 'selected' : '' }}>🔨 En Curso</option>
+                                <option value="in_progress" {{ $work->status == 'in_progress' ? 'selected' : '' }}>🔨 En Curso</option>
                                 <option value="done" {{ $work->status == 'done' ? 'selected' : '' }}>✅ Finalizado</option>
                                 <option value="cancelled" {{ $work->status == 'cancelled' ? 'selected' : '' }}>❌ Cancelado</option>
                             </select>

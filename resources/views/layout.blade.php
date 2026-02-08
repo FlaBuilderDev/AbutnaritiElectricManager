@@ -25,7 +25,7 @@
                     Trabajos
                 </a>
 
-                {{-- Lado derecho vacío (si quieres, luego ponemos más cosas) --}}
+                {{-- Lado derecho vacío (se pueden poner más cosas) --}}
                 <div></div>
             </div>
         </header>

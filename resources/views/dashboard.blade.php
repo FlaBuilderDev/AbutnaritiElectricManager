@@ -145,10 +145,10 @@
                 labels: ['Pendientes', 'Aceptados', 'Rechazados', 'Borrador'],
                 datasets: [{
                     data: [
-                        {{ \App\Models\Quote::where('status','sent')->count() }},
-                        {{ \App\Models\Quote::where('status','accepted')->count() }},
-                        {{ \App\Models\Quote::where('status','rejected')->count() }},
-                        {{ \App\Models\Quote::where('status','draft')->count() }}
+                        {{ $chartData['sent'] }},
+                        {{ $chartData['accepted'] }},
+                        {{ $chartData['rejected'] }},
+                        {{ $chartData['draft'] }}
                     ],
                     backgroundColor: ['#eab308', '#22c55e', '#ef4444', '#3b82f6'],
                     borderWidth: 0

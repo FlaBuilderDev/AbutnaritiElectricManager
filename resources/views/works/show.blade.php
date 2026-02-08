@@ -61,13 +61,13 @@
                                 @php
                                     $colors = [
                                         'pending' => 'bg-yellow-900/50 text-yellow-300 border-yellow-700',
-                                        'in progress' => 'bg-blue-900/50 text-blue-300 border-blue-700',
+                                        'in_progress' => 'bg-blue-900/50 text-blue-300 border-blue-700',
                                         'done' => 'bg-green-900/50 text-green-300 border-green-700',
                                         'cancelled' => 'bg-red-900/50 text-red-300 border-red-700',
                                     ];
                                     $labels = [
                                         'pending' => '⏳ Pendiente',
-                                        'in progress' => '🔨 En Curso',
+                                        'in_progress' => '🔨 En Curso',
                                         'done' => '✅ Finalizado',
                                         'cancelled' => '❌ Cancelado',
                                     ];

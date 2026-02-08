@@ -217,7 +217,7 @@ class QuoteController extends Controller
     private function recalculateTotal(Quote $quote)
     {
         // Sumamos la columna 'total' de todas las líneas
-        $grandTotal = $quote->items->sum('total');
+        $grandTotal = $quote->items()->sum('total');
         
         // Actualizamos el presupuesto
         $quote->update(['total' => $grandTotal]);
