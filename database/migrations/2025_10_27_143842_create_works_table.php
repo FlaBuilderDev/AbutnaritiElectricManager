@@ -34,7 +34,7 @@ return new class extends Migration
             $table->text('notes')->nullable();
             
             // Order ID (Si lo usas para numeración interna)
-            $table->bigInteger('order_id')->nullable();
+            $table->foreignId('order_id')->nullable()->constrained('orders')->nullOnDelete();
 
             $table->timestamps();
         });
