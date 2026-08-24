@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
-            $table->string('nif_cif')->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
             $table->softDeletes();
