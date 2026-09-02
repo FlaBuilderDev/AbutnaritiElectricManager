@@ -23,6 +23,7 @@ class ProductController extends Controller
         // Validamos TUS campos (SKU, Stock, Unit...)
         $data = $request->validate([
             'name'        => ['required', 'string', 'max:100'],
+            'type'        => ['required', 'in:material,servicio'],
             'sku'         => ['nullable', 'string', 'max:50', 'unique:products,sku'],
             'price'       => ['required', 'numeric', 'min:0'],
             'stock'       => ['nullable', 'integer', 'min:0'],
@@ -50,6 +51,7 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name'        => ['required', 'string', 'max:100'],
+            'type'        => ['required', 'in:material,servicio'],
             'sku'         => ['nullable', 'string', 'max:50', 'unique:products,sku,' . $product->id],
             'price'       => ['required', 'numeric', 'min:0'],
             'stock'       => ['nullable', 'integer', 'min:0'],

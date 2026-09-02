@@ -9,6 +9,7 @@ class Product extends Model
 {
     protected $fillable = [
         'name',
+        'type',
         'sku',
         'price',
         'stock',

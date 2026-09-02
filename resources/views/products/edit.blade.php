@@ -19,6 +19,16 @@
                                 class="w-full bg-[#0f172a] border border-gray-600 rounded-lg text-white p-2.5 focus:border-blue-500">
                         </div>
 
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Tipo *</label>
+                            <select name="type" required
+                                class="w-full bg-[#0f172a] border border-gray-600 rounded-lg text-white p-2.5 focus:border-blue-500">
+                                <option value="material" @selected(old('type', $product->type) === 'material')>Material (con control de stock)</option>
+                                <option value="servicio" @selected(old('type', $product->type) === 'servicio')>Servicio (sin stock)</option>
+                            </select>
+                            @error('type') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
                         <div class="col-span-1">
                             <label class="block text-sm font-medium text-gray-300 mb-1">Precio (€) *</label>
                             <input type="number" name="price" value="{{ old('price', $product->price) }}" step="0.01" min="0" required

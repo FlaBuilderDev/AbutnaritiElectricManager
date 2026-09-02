@@ -40,7 +40,9 @@
                                 {{ $p->sku ?? '—' }}
                             </td>
                             <td class="px-6 py-4 text-center">
-                                @if($p->stock > 0)
+                                @if($p->type === 'servicio')
+                                    <span class="px-2 py-1 text-xs font-bold text-blue-300 bg-blue-900/50 rounded">Servicio</span>
+                                @elseif($p->stock > 0)
                                     <span class="px-2 py-1 text-xs font-bold text-green-300 bg-green-900/50 rounded">{{ $p->stock }} {{ $p->unit }}</span>
                                 @else
                                     <span class="px-2 py-1 text-xs font-bold text-red-300 bg-red-900/50 rounded">Agotado</span>
